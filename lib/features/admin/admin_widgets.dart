@@ -94,6 +94,12 @@ class AdminBottomNav extends StatelessWidget {
 }
 
 /// Kerangka layar Studio: konten bisa digulir + bottom nav tetap.
+///
+/// Hanya bottom nav yang menempel di bawah. Tombol aksi ([bottom]) ikut
+/// digulir di akhir konten, persis di bawah kartu form seperti di desain,
+/// supaya ruang baca tidak menyempit (penting saat teks sistem diperbesar).
+/// Tepi bawah area gulir diberi gradasi agar konten tampak memudar, bukan
+/// terpotong tajam.
 class AdminScaffold extends StatelessWidget {
   const AdminScaffold({super.key, required this.children, this.tab, this.dark = true, this.bottom});
 
@@ -101,33 +107,56 @@ class AdminScaffold extends StatelessWidget {
   final AdminTab? tab;
   final bool dark;
 
-  /// Tombol utama yang menempel di atas bottom nav (misalnya "Simpan").
+  /// Tombol aksi utama di akhir konten (misalnya "Simpan").
   final Widget? bottom;
+
+  static const _fadeHeight = 28.0;
 
   @override
   Widget build(BuildContext context) {
+    final bg = dark ? AppColors.ink : AppColors.paper;
     return Scaffold(
-      backgroundColor: dark ? AppColors.ink : AppColors.paper,
+      backgroundColor: bg,
       body: SafeArea(
         child: Column(
           children: [
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-                children: children,
+              child: Stack(
+                children: [
+                  ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, _fadeHeight),
+                    children: [
+                      ...children,
+                      if (bottom != null) ...[const SizedBox(height: 20), bottom!],
+                    ],
+                  ),
+                  if (tab != null)
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      height: _fadeHeight,
+                      child: IgnorePointer(
+                        child: ExcludeSemantics(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [bg.withValues(alpha: 0), bg],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
-            if (bottom != null || tab != null)
+            if (tab != null)
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ?bottom,
-                    if (bottom != null && tab != null) const SizedBox(height: 12),
-                    if (tab != null) AdminBottomNav(current: tab!, onDarkScreen: dark),
-                  ],
-                ),
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
+                child: AdminBottomNav(current: tab!, onDarkScreen: dark),
               ),
           ],
         ),

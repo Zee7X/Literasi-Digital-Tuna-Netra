@@ -30,13 +30,15 @@ class _OcrResultScreenState extends ConsumerState<OcrResultScreen> {
   final _scroll = ScrollController();
   final _keys = <int, GlobalKey>{};
 
-  TtsService get _tts => ref.read(ttsProvider);
+  // Disimpan di initState: `ref` tidak boleh dipakai di dispose().
+  late final TtsService _tts = ref.read(ttsProvider);
   Announcer get _announcer => ref.read(announcerProvider);
   List<String> get _paragraphs => ref.read(ocrResultProvider);
 
   @override
   void initState() {
     super.initState();
+    _tts; // inisialisasi sebelum widget bisa di-dispose
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       if (_paragraphs.isEmpty) {
