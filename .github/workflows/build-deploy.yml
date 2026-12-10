@@ -1,0 +1,175 @@
+name: Build & Deploy Liditune
+
+# - Setiap push / PR: analisis kode, build web dan APK Android.
+# - Push ke branch `vto`: web dipublikasikan ke GitHub Pages, APK ikut
+#   disediakan untuk diunduh dari halaman yang sama.
+# - Push tag `v*` (contoh v2.0.0): APK dan AAB dilampirkan ke GitHub Release.
+#
+# Opsional (Settings > Secrets and variables > Actions):
+#   Variables : SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY  (kosong = mode demo)
+#   Secrets   : ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+#               ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD (kosong = kunci debug)
+
+on:
+  push:
+    branches: [vto]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.50.2"
+  DART_DEFINES: >-
+    --dart-define=SUPABASE_URL=${{ vars.SUPABASE_URL }}
+    --dart-define=SUPABASE_PUBLISHABLE_KEY=${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+
+jobs:
+  analyze:
+    name: Analisis kode
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed -l 100 lib
+      - run: flutter analyze
+
+  web:
+    name: Build web
+    needs: analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build web (base href = nama repo untuk GitHub Pages)
+        run: |
+          flutter build web --release --no-wasm-dry-run \
+            --base-href "/${{ github.event.repository.name }}/" \
+            ${{ env.DART_DEFINES }}
+          # Rute aplikasi memakai hash (#/...), 404.html menjaga tautan lama tetap terbuka.
+          cp build/web/index.html build/web/404.html
+          touch build/web/.nojekyll
+      - uses: actions/upload-artifact@v7
+        with:
+          name: liditune-web
+          path: build/web
+          retention-days: 7
+
+  android:
+    name: Build Android
+    needs: analyze
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Siapkan kunci rilis (jika ada)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
+            {
+              echo "storeFile=upload-keystore.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=$KEY_ALIAS"
+              echo "keyPassword=$KEY_PASSWORD"
+            } > android/key.properties
+            echo "Memakai kunci rilis dari secrets."
+          else
+            echo "::notice::Secret keystore belum diisi, APK ditandatangani dengan kunci debug."
+          fi
+      - name: Build APK & App Bundle
+        run: |
+          BUILD="--release --build-number=${{ github.run_number }} ${{ env.DART_DEFINES }}"
+          # APK universal (semua HP) + APK arm64 yang lebih kecil (HP Android modern).
+          flutter build apk $BUILD
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk dist/liditune.apk
+          flutter build apk $BUILD --split-per-abi --target-platform android-arm64
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk dist/liditune-arm64.apk
+          # App Bundle untuk Google Play.
+          flutter build appbundle $BUILD
+          cp build/app/outputs/bundle/release/app-release.aab dist/liditune.aab
+          ls -lh dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: liditune-android
+          path: dist
+          retention-days: 14
+
+  pages:
+    name: Publikasi GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/vto'
+    needs: [web, android]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: liditune-web
+          path: site
+      - uses: actions/download-artifact@v8
+        with:
+          name: liditune-android
+          path: android
+      - name: Sertakan APK agar bisa diunduh dari situs
+        run: cp android/liditune.apk android/liditune-arm64.apk site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  release:
+    name: GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: liditune-android
+          path: dist
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            dist/liditune.apk
+            dist/liditune-arm64.apk
+            dist/liditune.aab
+          generate_release_notes: true
