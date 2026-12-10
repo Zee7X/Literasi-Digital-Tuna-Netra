@@ -110,57 +110,50 @@ class AdminScaffold extends StatelessWidget {
   /// Tombol aksi utama di akhir konten (misalnya "Simpan").
   final Widget? bottom;
 
-  static const _fadeHeight = 28.0;
+  /// Tinggi nav (60) + jarak dari tepi bawah (14).
+  static const _navHeight = 60.0;
+  static const _navMargin = 14.0;
 
   @override
   Widget build(BuildContext context) {
     final bg = dark ? AppColors.ink : AppColors.paper;
+    final safeBottom = MediaQuery.paddingOf(context).bottom;
+    // Konten bisa digulir sampai di atas nav, tetapi tetap terlihat di
+    // belakangnya saat bergulir (nav melayang di atas konten).
+    final listBottom = tab == null ? 24.0 : _navHeight + _navMargin + 20 + safeBottom;
     return Scaffold(
       backgroundColor: bg,
+      // Nav melayang: body memanjang sampai bawah layar, di belakang nav.
+      extendBody: true,
       body: SafeArea(
-        child: Column(
+        bottom: false,
+        child: ListView(
+          padding: EdgeInsets.fromLTRB(20, 12, 20, listBottom),
           children: [
-            Expanded(
-              child: Stack(
-                children: [
-                  ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, _fadeHeight),
-                    children: [
-                      ...children,
-                      if (bottom != null) ...[const SizedBox(height: 20), bottom!],
-                    ],
-                  ),
-                  if (tab != null)
-                    Positioned(
-                      left: 0,
-                      right: 0,
-                      bottom: 0,
-                      height: _fadeHeight,
-                      child: IgnorePointer(
-                        child: ExcludeSemantics(
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [bg.withValues(alpha: 0), bg],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            if (tab != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
-                child: AdminBottomNav(current: tab!, onDarkScreen: dark),
-              ),
+            ...children,
+            if (bottom != null) ...[const SizedBox(height: 20), bottom!],
           ],
         ),
       ),
+      bottomNavigationBar: tab == null
+          ? null
+          : SafeArea(
+              top: false,
+              minimum: const EdgeInsets.fromLTRB(20, 0, 20, _navMargin),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: dark ? 0.55 : 0.22),
+                      blurRadius: 24,
+                      offset: const Offset(0, 8),
+                    ),
+                  ],
+                ),
+                child: AdminBottomNav(current: tab!, onDarkScreen: dark),
+              ),
+            ),
     );
   }
 }
