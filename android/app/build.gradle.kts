@@ -51,6 +51,12 @@ android {
         }
     }
 
+    lint {
+        // Lint vital rilis sempat crash di dalam tool-nya sendiri (NoSuchMethodError
+        // JavaDocParser) di CI. Kode Dart tetap dicek lewat `flutter analyze`.
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (hasReleaseKey) "release" else "debug")
