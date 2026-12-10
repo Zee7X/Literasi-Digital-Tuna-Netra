@@ -1,32 +1,47 @@
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:wakelock/wakelock.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:just_audio_background/just_audio_background.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'app/routes/app_pages.dart';
+import 'app.dart';
+import 'core/config/env.dart';
+import 'core/services/settings.dart';
+import 'core/theme/app_colors.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
 
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  SystemChrome.setSystemUIOverlayStyle(
-    SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      systemNavigationBarColor: Colors.black,
-      statusBarIconBrightness: Brightness.dark,
-      systemNavigationBarIconBrightness: Brightness.dark,
-    ),
-  );
-  Wakelock.enable();
+  final mobile =
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+
+  if (mobile) {
+    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+    // Kontrol putar/jeda literatur di layar kunci & notifikasi.
+    await JustAudioBackground.init(
+      androidNotificationChannelId: 'id.liditune.audio',
+      androidNotificationChannelName: 'Pemutar Literatur',
+      androidNotificationOngoing: true,
+      notificationColor: AppColors.orchid,
+      fastForwardInterval: const Duration(seconds: 15),
+      rewindInterval: const Duration(seconds: 15),
+    );
+  }
+
+  if (!Env.isDemo) {
+    await Supabase.initialize(url: Env.supabaseUrl, publishableKey: Env.supabaseKey);
+  }
+
+  final prefs = await SharedPreferences.getInstance();
 
   runApp(
-    GetMaterialApp(
-      title: "Liditune",
-      initialRoute: Routes.SPLASH_SCREEN,
-      getPages: AppPages.routes,
-      debugShowCheckedModeBanner: false,
+    ProviderScope(
+      overrides: [sharedPrefsProvider.overrideWithValue(prefs)],
+      child: const LiditunApp(),
     ),
   );
 }

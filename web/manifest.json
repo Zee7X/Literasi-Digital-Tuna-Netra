@@ -1,12 +1,12 @@
 {
-    "name": "literasi_digital_tuna_netra",
-    "short_name": "literasi_digital_tuna_netra",
+    "name": "Liditune",
+    "short_name": "Liditune",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#181818",
+    "theme_color": "#181818",
+    "description": "Literasi Digital untuk Tunanetra dan Low Vision",
+    "orientation": "portrait",
     "prefer_related_applications": false,
     "icons": [
         {
@@ -31,5 +31,6 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ]
+    ],
+    "lang": "id"
 }

@@ -1,456 +1,160 @@
 <div align="center">
 
-<img
- src="android/app/src/main/res/drawable-xxxhdpi/ic_launcher.png"
- alt="Liditune App Icon"
- width="130"
-/>
+<img src="assets/branding/logo.png" alt="Ikon aplikasi Liditune" width="130" />
 
 # Liditune
 
-### Literasi Digital untuk Tuna Netra
+### Literasi Digital untuk Tunanetra & Low Vision
 
-**Accessible Digital Literacy Application built with Flutter**
+Membaca tulisan di buku lewat kamera, mendengarkan literatur audio, dan membuka buku
+dengan memindai kode QR, dengan antarmuka zona raksasa dan panduan suara.
 
-Membantu pengguna tunanetra melakukan aktivitas literasi digital melalui
-OCR, Text-to-Speech, QR Scanner, dan literatur berbasis audio.
+[![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)](https://dart.dev/)
+[![Supabase](https://img.shields.io/badge/Supabase-Backend-3FCF8E?logo=supabase&logoColor=white)](https://supabase.com/)
+[![Riverpod](https://img.shields.io/badge/Riverpod-3-8A2BE2)](https://riverpod.dev/)
+[![Build & Deploy](https://github.com/Zee7X/Literasi-Digital-Tuna-Netra/actions/workflows/build-deploy.yml/badge.svg)](https://github.com/Zee7X/Literasi-Digital-Tuna-Netra/actions/workflows/build-deploy.yml)
 
-  <br />
-
-[![Flutter](https://img.shields.io/badge/Flutter-Mobile_App-02569B?logo=flutter\&logoColor=white)](https://flutter.dev/)
-[![Dart](https://img.shields.io/badge/Dart-2.19+-0175C2?logo=dart\&logoColor=white)](https://dart.dev/)
-[![Firebase](https://img.shields.io/badge/Firebase-Backend-FFCA28?logo=firebase\&logoColor=black)](https://firebase.google.com/)
-[![Android](https://img.shields.io/badge/Android-Supported-3DDC84?logo=android\&logoColor=white)](https://developer.android.com/)
-[![GetX](https://img.shields.io/badge/GetX-State_Management-8A2BE2)](https://pub.dev/packages/get)
-
-</div>
-
----
-
-## 👁️ About Liditune
-
-**Liditune** adalah aplikasi literasi digital yang dirancang untuk membantu
-pengguna tunanetra dalam mengakses dan memahami informasi berbasis teks
-melalui perangkat mobile.
-
-Aplikasi memanfaatkan teknologi **Optical Character Recognition (OCR)**
-untuk mengenali tulisan dari kamera dan mengubah hasil pemindaian menjadi
-suara menggunakan **Text-to-Speech**.
-
-Selain OCR, Liditune juga menyediakan fitur literatur berbasis audio,
-QR Scanner, autentikasi pengguna, dan pengelolaan konten literasi.
-
-> Technology should make information easier to access — for everyone.
-
----
-
-## ✨ Main Features
-
-### 📷 Scan & Read — OCR
-
-Liditune dapat mengambil gambar menggunakan kamera perangkat dan
-mendeteksi tulisan secara otomatis.
-
-Teknologi yang digunakan:
-
-* Device Camera
-* Google ML Kit Text Recognition
-* Latin Text Recognition
-* Camera Permission Handling
-
-Setelah tulisan terdeteksi, hasil OCR diteruskan ke fitur pembacaan.
-
----
-
-### 🔊 Text-to-Speech
-
-Hasil tulisan dari OCR dapat langsung dibacakan menggunakan
-**Text-to-Speech**.
-
-Aplikasi menggunakan konfigurasi suara:
-
-```text
-Language : Indonesian
-Locale   : id-ID
-```
-
-Fitur ini memungkinkan pengguna mendengarkan isi tulisan tanpa harus
-membacanya secara visual.
-
----
-
-### 📚 Digital Literature
-
-Liditune menyediakan fitur **Literatur** untuk aktivitas membaca dan
-mendengarkan berbagai konten literasi.
-
-Pengguna dapat:
-
-* Memilih literatur
-* Memutar konten audio
-* Berpindah ke literatur sebelumnya
-* Berpindah ke literatur berikutnya
-* Mendapatkan panduan melalui suara
-
----
-
-### 📱 QR Scanner
-
-Aplikasi dilengkapi dengan QR Scanner untuk membantu pengguna mengakses
-informasi melalui QR Code.
-
-QR Scanner memanfaatkan kamera perangkat sehingga informasi dapat
-diakses dengan lebih cepat.
-
----
-
-### 🎧 Audio Accessibility
-
-Liditune menggunakan pendekatan **audio-first interaction** pada beberapa
-fiturnya.
-
-Instruksi navigasi dan status aplikasi dapat disampaikan melalui suara,
-sehingga penggunaan aplikasi tidak hanya bergantung pada elemen visual.
-
----
-
-### 🔐 User Authentication
-
-Sistem autentikasi menggunakan **Firebase Authentication**.
-
-Fitur akun mencakup:
-
-* Login
-* Forgot Password
-* Change Password
-* User Profile
-* Edit Profile
-
----
-
-### ☁️ Firebase Integration
-
-Firebase digunakan sebagai backend aplikasi untuk beberapa kebutuhan:
-
-* Authentication
-* Cloud Firestore
-* Firebase Storage
-* Firebase App Check
-
----
-
-### 👨‍💼 Admin Management
-
-Project juga memiliki modul administrasi untuk mengelola konten aplikasi.
-
-Beberapa modul yang tersedia:
-
-* Admin Home
-* Add Literature
-* Edit Literature
-* Literature Management
-* Add Pengelola
-* Pengelola Management
-
----
-
-## ♿ Accessibility Concept
-
-Liditune dikembangkan dengan pendekatan interaksi yang membantu pengguna
-tunanetra menggunakan aplikasi melalui kombinasi:
-
-```text
-Camera
-   │
-   ▼
-Image Capture
-   │
-   ▼
-Google ML Kit OCR
-   │
-   ▼
-Recognized Text
-   │
-   ▼
-Text-to-Speech
-   │
-   ▼
-🔊 Audio Output
-```
-
-Dengan alur tersebut, tulisan di dunia nyata dapat diubah menjadi
-informasi audio yang lebih mudah diakses.
-
----
-
-## 🛠️ Tech Stack
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=flutter,dart,firebase,androidstudio,vscode,git,github" />
+**[Coba versi web](https://zee7x.github.io/Literasi-Digital-Tuna-Netra/)** ·
+**[Unduh APK Android](https://zee7x.github.io/Literasi-Digital-Tuna-Netra/liditune.apk)**
 
 </div>
 
-<br />
-
-### Core
-
-| Technology    | Usage                            |
-| ------------- | -------------------------------- |
-| Flutter       | Mobile application framework     |
-| Dart          | Application programming language |
-| GetX          | State management & navigation    |
-| Firebase      | Backend services                 |
-| Google ML Kit | OCR / Text Recognition           |
-
-### Main Packages
-
-```yaml
-get
-camera
-google_mlkit_text_recognition
-flutter_tts
-qr_code_scanner
-firebase_core
-firebase_auth
-cloud_firestore
-firebase_storage
-firebase_app_check
-audioplayers
-assets_audio_player
-permission_handler
-image_picker
-file_picker
-lottie
-google_fonts
-url_launcher
-```
-
 ---
 
-## 🏗️ Architecture
+## Tampilan
 
-Project menggunakan struktur modular dengan **GetX**.
+Desain "Inter Neo-Pop" dibuat di FigCraft (`liditune-redesign.figcraft`) dengan palet
+Electric Orchid `#C575F8`, Acid Lime `#D8FF54`, Ink Carbon `#181818`, dan Paper White `#FFFFFF`.
 
-```text
-lib/
-│
-├── main.dart
-│
-└── app/
-    │
-    ├── modules/
-    │   ├── AboutUs/
-    │   ├── AddLiteratur/
-    │   ├── AddPengelola/
-    │   ├── AdminHome/
-    │   ├── ChangePassword/
-    │   ├── EditLiteratur/
-    │   ├── EditProfile/
-    │   ├── ForgetPassword/
-    │   ├── Literatur/
-    │   ├── LiteraturAdmin/
-    │   ├── Login/
-    │   ├── Pengelola/
-    │   ├── Profile/
-    │   ├── ResultOcr/
-    │   ├── ScanOcr/
-    │   ├── ScanQr/
-    │   ├── SplashScreen/
-    │   └── home/
-    │
-    ├── routes/
-    └── utils/
-```
+| Liditune Reader (pembaca) | Liditune Studio (pengelola) |
+|---|---|
+| 01 Beranda: 3 zona raksasa | 01 Masuk Pengelola |
+| 02 Literatur Audio | 02 Dasbor |
+| 03 Pindai Tulisan (OCR) | 03 Kelola Literatur + QR |
+| 04 Hasil Bacakan (teks & TTS) | 04 Tambah / Ubah Literatur |
+| 05 Status & Bantuan Suara | 05 Tim Pengelola · 06 Tambah Pengelola · 07 Profil |
 
-Sebagian besar module mengikuti struktur GetX:
+## Fitur
 
-```text
-Module/
-├── bindings/
-├── controllers/
-└── views/
-```
+### Untuk pembaca tunanetra
 
----
+- **Bacakan Tulisan (OCR).** Potret halaman buku, lalu teks langsung dibacakan.
+  - Android/iOS memakai ML Kit yang berjalan offline di perangkat. Versi web memakai Tesseract.js.
+  - Senter menyala otomatis saat gelap, dan layar tidak mati selama memindai.
+- **Hasil Bacakan.** Paragraf dan kata yang sedang diucapkan disorot untuk pengguna low vision.
+  - Dari menu tindakan pembaca layar, Anda bisa pindah paragraf, menyalin, atau membagikan teks.
+- **Literatur Audio.** Satu buku per layar, dengan tombol Sebelumnya/Berikutnya berukuran besar.
+  - Aplikasi melanjutkan dari posisi terakhir yang didengar.
+  - Kontrol ada di layar kunci dan notifikasi.
+  - Audio tersimpan (cache) untuk didengar ulang tanpa kuota.
+  - Kecepatan bisa diatur dari 0,75 sampai 2 kali.
+  - Maju/mundur 15 detik tersedia lewat menu tindakan.
+- **Narasi otomatis.** Jika audio belum diunggah atau gagal dimuat, transkrip dibacakan dengan suara perangkat.
+- **Pindai Kode QR.** QR pada sampul buku langsung membuka dan memutar literaturnya. QR berisi teks biasa akan dibacakan.
+- **Perintah suara.** Tekan lama di area kosong, lalu ucapkan perintah seperti "baca tulisan",
+  "literatur", "pindai QR", "putar", "berikutnya", "lebih cepat", atau "status".
+- **Panduan suara dan getaran.** Getar dua kali berarti berhasil, getar panjang berarti perlu dicoba lagi.
+  - Saat TalkBack/VoiceOver aktif, panduan dikirim sebagai pengumuman aksesibilitas agar tidak bertabrakan.
 
-## 🔄 OCR Workflow
+### Untuk pengelola (Studio)
 
-Proses utama fitur **Bacakan**:
+- Studio tersembunyi dari pembaca. Ada tiga cara membukanya:
+  - **ketuk judul "Mau dengar apa hari ini?" 7 kali dalam 3 detik**,
+  - deep link `liditune://admin`, atau
+  - pindai QR berisi `liditune://admin`.
+- Gestur ini hanya menyembunyikan pintu masuk. Keamanan tetap dari login Supabase, peran, dan Row Level Security.
+- CRUD literatur: sampul, audio (MP3/WAV/M4A), kategori, narator, ringkasan, dan transkrip.
+- QR per literatur (`liditune://literatur/<id>`) bisa dibagikan sebagai PNG untuk dicetak.
+- Tim pengelola dengan tiga peran:
+  - **Admin Utama**: semua akses.
+  - **Operator**: seluruh katalog.
+  - **Kontributor**: literatur buatannya sendiri.
+- Profil, foto, ganti kata sandi, dan reset sandi via surel.
 
-```text
-User
- │
- │ Capture Image
- ▼
-Camera
- │
- ▼
-Google ML Kit
-Text Recognition
- │
- │ Recognized Text
- ▼
-Result OCR
- │
- ▼
-Flutter TTS
- │
- ▼
-🔊 Spoken Indonesian Text
-```
+### Standar aksesibilitas
 
----
+- Kontras WCAG AA/AAA (teks carbon di atas lime 15,51:1).
+- Target sentuh minimal 48dp. Zona utama 80–220dp.
+- Teks mengikuti ukuran huruf sistem. Layar otomatis bisa digulir jika teks diperbesar.
+- Zoom di versi web tidak dikunci.
+- Semua kontrol berlabel untuk TalkBack/VoiceOver, judul ditandai sebagai *heading*, dan status diumumkan lewat *live region*.
+- Animasi berhenti jika "kurangi animasi" aktif.
+- Audio selalu disertai transkrip teks (WCAG 1.2.1).
 
-## 🚀 Getting Started
-
-### Requirements
-
-Pastikan Flutter sudah terinstall.
-
-```bash
-flutter doctor
-```
-
-Project menggunakan Dart SDK:
-
-```text
->=2.19.6 <3.0.0
-```
-
-Karena project dibuat menggunakan versi Flutter/Dart yang lebih lama,
-versi Flutter terbaru mungkin membutuhkan penyesuaian dependency sebelum
-project dapat dijalankan.
-
----
-
-### Clone Repository
-
-```bash
-git clone https://github.com/Zee7X/Literasi-Digital-Tuna-Netra.git
-```
-
-Masuk ke directory project:
-
-```bash
-cd Literasi-Digital-Tuna-Netra
-```
-
----
-
-### Install Dependencies
+## Menjalankan
 
 ```bash
 flutter pub get
+flutter run                     # mode demo, tanpa backend
 ```
 
----
+**Mode demo** aktif otomatis jika Supabase belum dikonfigurasi:
+- Katalog berisi 5 literatur contoh dari [`assets/seed/literatur.json`](assets/seed/literatur.json).
+- Login Studio: `utama@liditune.id` / `liditune123`.
+- Perubahan hanya tersimpan selama aplikasi berjalan.
 
-### Run Application
-
-Hubungkan perangkat Android atau jalankan emulator.
+Untuk memakai Supabase:
 
 ```bash
-flutter run
+flutter run \
+  --dart-define=SUPABASE_URL=https://<project>.supabase.co \
+  --dart-define=SUPABASE_PUBLISHABLE_KEY=<publishable-atau-anon-key>
 ```
 
----
+> Jangan pernah memasukkan *service role key* ke aplikasi atau repositori.
 
-## 🔥 Firebase
+## Menyiapkan Supabase
 
-Project menggunakan beberapa layanan Firebase.
+1. Buat project di [supabase.com](https://supabase.com).
+2. Jalankan [`supabase/migrations/20261210000000_init.sql`](supabase/migrations/20261210000000_init.sql) di SQL Editor.
+   Isinya: tabel, RLS, bucket `covers`/`audio`/`avatars`, dan trigger anti eskalasi peran.
+3. Jalankan [`supabase/seed.sql`](supabase/seed.sql) untuk mengisi katalog awal.
+4. Buat Admin Utama pertama:
+   1. Buka Authentication › Users › Add user (centang *Auto Confirm*).
+   2. Jalankan perintah `insert` yang ada di bagian bawah `seed.sql`.
+5. Deploy Edge Functions untuk menambah dan menghapus pengelola:
+   ```bash
+   supabase link --project-ref <project-ref>
+   supabase functions deploy create-pengelola
+   supabase functions deploy delete-pengelola
+   ```
+6. Di GitHub, buka Settings › Secrets and variables › Actions › **Variables**, lalu isi
+   `SUPABASE_URL` dan `SUPABASE_PUBLISHABLE_KEY`.
 
-```text
-Firebase Authentication
-        │
-        ├── User Authentication
-        │
-Cloud Firestore
-        │
-        ├── Literature Data
-        └── Application Data
-        │
-Firebase Storage
-        │
-        └── Files / Media
+## Build otomatis (GitHub Actions)
+
+Workflow [`.github/workflows/build-deploy.yml`](.github/workflows/build-deploy.yml):
+
+| Pemicu | Hasil |
+|---|---|
+| Push / PR | `dart format`, `flutter analyze`, build web, build APK & AAB (artefak) |
+| Push ke `vto` | Web dipublikasikan ke **GitHub Pages**, APK bisa diunduh di `/liditune.apk` dan `/liditune-arm64.apk` |
+| Tag `v*` (misal `v2.0.0`) | APK & AAB dilampirkan ke **GitHub Release** |
+
+APK ditandatangani kunci debug sampai secret berikut diisi: `ANDROID_KEYSTORE_BASE64`,
+`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`.
+Kunci rilis wajib diisi untuk Google Play.
+
+Di versi web, kamera dan suara bergantung pada izin browser.
+
+## Struktur
+
+```
+lib/
+  core/        konfigurasi, tema Neo-Pop, router, aksesibilitas (pengumuman, getar), TTS, perintah suara
+  data/        model, repositori (Supabase & demo)
+  features/
+    reader/    beranda, literatur audio, OCR, QR, status
+    admin/     login, dasbor, literatur, pengelola, profil
+    about/     tentang & panduan aksesibilitas
+supabase/      migrasi SQL, seed, Edge Functions
 ```
 
-Jika project dijalankan menggunakan Firebase project yang berbeda,
-konfigurasi Firebase perlu disesuaikan.
+## Teknologi
 
----
+Flutter 3.50 · Dart 3.14 · Riverpod 3 · go_router 18 · supabase_flutter 2 · ML Kit Text Recognition ·
+mobile_scanner 7 · flutter_tts 4 · speech_to_text 7 · just_audio + just_audio_background · camera 0.12
 
-## 📱 Android Permissions
-
-Liditune membutuhkan beberapa permission pada Android:
-
-```text
-CAMERA
-INTERNET
-ACCESS_NETWORK_STATE
-WAKE_LOCK
-```
-
-Camera permission digunakan terutama untuk fitur:
-
-* OCR Scanner
-* QR Scanner
-
----
-
-## 🎯 Project Purpose
-
-Project ini dikembangkan sebagai implementasi teknologi untuk mendukung
-**literasi digital yang lebih inklusif**, khususnya bagi pengguna dengan
-keterbatasan penglihatan.
-
-Beberapa teknologi accessibility yang dieksplorasi dalam project:
-
-* Optical Character Recognition
-* Text-to-Speech
-* Audio Navigation
-* Camera-based Interaction
-* Digital Literature
-* QR Code Interaction
-
----
-
-## 📌 Project Status
-
-This repository represents an educational and accessibility-focused
-Flutter project.
-
-```text
-Platform       : Flutter / Android
-Version        : 1.0.0+1
-State Mgmt     : GetX
-Backend        : Firebase
-OCR            : Google ML Kit
-Accessibility  : Text-to-Speech & Audio Interaction
-```
-
----
-
-## 👨‍💻 Developer
-
-<div align="center">
-
-Developed and maintained by
-
-### Zee7X
-
-[![GitHub](https://img.shields.io/badge/GitHub-Zee7X-181717?style=for-the-badge\&logo=github\&logoColor=white)](https://github.com/Zee7X)
-
-</div>
-
----
-
-<div align="center">
-
-### 👁️ Liditune
-
-**Making digital literacy more accessible through technology.**
-
-Built with ❤️ using Flutter
-
-</div>
+Font: [Inter](https://rsms.me/inter/) dan [Kalam](https://fonts.google.com/specimen/Kalam)
+(pengganti terbuka untuk Segoe Print di desain), keduanya berlisensi SIL OFL.
